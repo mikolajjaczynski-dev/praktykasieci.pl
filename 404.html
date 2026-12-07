@@ -2,14 +2,34 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>Praktyka sieci</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nie ma takiej strony · Praktyka sieci</title>
+<!-- prawdziwa strona 404 (bez przekierowania), żeby Google nie zgłaszał „Strona zawiera przekierowanie” -->
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://praktykasieci.pl/">
-<meta http-equiv="refresh" content="0; url=https://praktykasieci.pl/">
-<link rel="icon" href="https://praktykasieci.pl/favicon.svg" type="image/svg+xml">
-<script>location.replace("https://praktykasieci.pl/");</script>
+<meta name="theme-color" content="#0f2e44">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--paper:#eceeeb;--surface:#fff;--ink:#12232e;--muted:#546572;--line:#d5dde2;--wodociag:#1d5a85;--kamionka:#8b5a36;
+ --font-display:"Saira","Arial Narrow",system-ui,sans-serif;--font-sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--font-mono:"IBM Plex Mono",Consolas,ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#0a141b;--surface:#15242e;--ink:#e8eef1;--muted:#9db0bc;--line:#2a3c48;--wodociag:#6fa8d0;--kamionka:#c9946a}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:clamp(24px,6vw,40px)}
+.eb{margin:0 0 8px;font-family:var(--font-mono);font-size:11px;line-height:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--kamionka);font-weight:500}
+h1{margin:0 0 12px;font-family:var(--font-display);font-weight:600;font-size:clamp(26px,6vw,34px);line-height:1.1}
+p{margin:0 0 20px;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:12px 24px;font-family:var(--font-mono);font-size:14px}
+a{color:var(--wodociag)}
+a:focus-visible{outline:2px solid var(--wodociag);outline-offset:3px}
+</style>
 </head>
 <body>
-<p>Przechodzę na <a href="https://praktykasieci.pl/">stronę główną praktykasieci.pl</a>.</p>
+<main>
+  <p class="eb">Błąd 404</p>
+  <h1>Nie ma takiej strony</h1>
+  <p>Adres jest nieaktualny albo zawiera literówkę.</p>
+  <nav><a href="/">Strona główna</a><a href="/o-mnie/">O mnie</a></nav>
+</main>
 </body>
 </html>
