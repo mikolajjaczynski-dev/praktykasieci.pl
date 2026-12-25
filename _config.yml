@@ -1,5 +1,4 @@
 # Blog praktykasieci.pl. Stronę buduje GitHub Pages (Jekyll) po każdym pushu do gałęzi main.
-# Jak dodać artykuł: PUBLIKACJA.md
 title: Praktyka sieci
 url: "https://praktykasieci.pl"
 lang: pl
@@ -20,5 +19,4 @@ defaults:
 
 exclude:
   - README.md
-  - PUBLIKACJA.md
   - _szablony
