@@ -1,6 +1,6 @@
 # praktykasieci.pl
 
-Blog **Praktyka sieci** (start: 5 stycznia 2027). Stronę buduje GitHub Pages (Jekyll, bez dodatkowych wtyczek)
+Blog **Praktyka sieci**. Stronę buduje GitHub Pages (Jekyll, bez dodatkowych wtyczek)
 z gałęzi `main`, domena w `CNAME`.
 
 Wzór artykułu: [_szablony/artykul.md](_szablony/artykul.md).
