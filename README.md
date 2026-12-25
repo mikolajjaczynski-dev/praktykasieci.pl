@@ -1,13 +1,27 @@
 # praktykasieci.pl
 
-Strona „już wkrótce” bloga **Praktyka sieci** (start: 5 stycznia 2027). Jeden plik `index.html`
-z licznikiem sprawdzanym w przeglądarce, czcionki hostowane lokalnie w `fonts/` (bez Google Fonts, RODO).
-Obrazek podglądu linku (`og-image.png`, 1200×630) i rozwijana „Polityka prywatności” jak na modelesieci.pl.
+Blog **Praktyka sieci** (start: 5 stycznia 2027). Stronę buduje GitHub Pages (Jekyll, bez dodatkowych wtyczek)
+z gałęzi `main`, domena w `CNAME`.
 
-- `o-mnie/index.html` – podstrona „O mnie” (tekst z `o-mnie.md`). Link w pasku; na telefonie pod menu (hamburger, bez JavaScriptu). Na stronie głównej krótka sekcja „O autorze”.
-- `sitemap.xml` (strona główna i „O mnie”) i `robots.txt` dla Google Search Console. Dodając podstronę, dopisz ją do `sitemap.xml` i zmień `lastmod`.
-- `404.html` to zwykła strona błędu 404 (z `noindex`, bez przekierowania) z linkami do strony głównej i „O mnie”. Przekierowanie skryptem zgłaszało w Search Console „Strona zawiera przekierowanie”.
-- W repozytorium nie ma treści przyszłych artykułów. Pełna strona bloga zostanie wgrana w dniu startu.
+**Jak dodać artykuł: [PUBLIKACJA.md](PUBLIKACJA.md).**
 
-Publikowana przez GitHub Pages (gałąź main, katalog główny), domena w `CNAME`.
+## Jak to działa
+
+- Dopóki w `_posts/` nie ma artykułu z `published: true`, strona główna jest w wersji „Już wkrótce”.
+  Po dodaniu pierwszego sama pokazuje najnowsze artykuły (do trzech), a w menu pojawia się „Artykuły”.
+- Przyszłych artykułów nie trzymamy w repozytorium (jest publiczne).
+- Ustalenia: bez kategorii, bez zapowiedzi, jak często ukazują się artykuły, „← Strona główna” na każdej podstronie poza główną.
+- Prywatność: czcionki i KaTeX (wzory) są hostowane lokalnie, bez połączeń z firmami trzecimi, zgodnie z polityką prywatności.
+
+| Plik | Co zawiera |
+| --- | --- |
+| `_posts/` | artykuły |
+| `assets/img/RRRR/MM/` | ryciny |
+| `index.html`, `o-mnie/`, `artykuly/`, `404.html` | strony |
+| `_layouts/`, `_includes/` | szablon strony i artykułu, pasek, menu, stopka, polityka prywatności |
+| `assets/css/style.css` | wygląd całej strony |
+| `assets/katex/`, `assets/js/wzory.js` | wzory, ładowane tylko przy `math: true` (KaTeX 0.15.3, licencja MIT) |
+| `sitemap.xml` | mapa strony, uzupełnia się sama; przy zmianie „O mnie” popraw `lastmod` |
+
+`404.html` to zwykła strona błędu bez przekierowania, bo przekierowanie zgłaszało w Search Console „Strona zawiera przekierowanie”.
 Poprzednia wersja (przekierowanie całej domeny na modelesieci.pl) jest w historii gita.

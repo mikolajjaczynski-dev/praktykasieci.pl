@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{%- assign minuty = content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
+<article class="wpis">
+  <header class="wpis-naglowek">
+    <h1>{{ page.title | escape }}</h1>
+    <p class="et wpis-meta"><span>Mikołaj Jaczyński</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include data.html d=page.date %}</time><span>{{ minuty }} min czytania</span></p>
+  </header>
+  {%- if page.summary %}
+  <aside class="w-skrocie" aria-label="W skrócie"><span class="et">W skrócie</span><p>{{ page.summary | escape }}</p></aside>
+  {%- endif %}
+  <div class="wpis-tresc">
+{{ content }}
+  </div>
+  <footer class="wpis-stopka">
+    {%- if page.tags.size > 0 %}
+    <ul class="tagi" aria-label="Tagi">{% for t in page.tags %}<li>{{ t | escape }}</li>{% endfor %}</ul>
+    {%- endif %}
+    <section class="autor-box">
+      <svg class="marka-znak" aria-hidden="true"><use href="#syg"/></svg>
+      <div>
+        <p class="autor-nazwisko">Mikołaj Jaczyński</p>
+        <p class="et autor-podpis">Sieci wod-kan w praktyce</p>
+        <p>Inżynier, modelarz sieci wodociągowych i kanalizacyjnych, analityk danych. Piszę o tym, jak modele, GIS i dane pomiarowe pomagają zrozumieć pracę sieci.</p>
+        <p class="autor-linki"><a href="/o-mnie/">O mnie</a><a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a><a href="/artykuly/">Wszystkie artykuły</a></p>
+      </div>
+    </section>
+    {% include kolejne.html %}
+    <a class="powrot" href="/">← Strona główna</a>
+  </footer>
+</article>

@@ -1,0 +1,242 @@
+/* praktykasieci.pl — system marki „Sieci wod-kan w praktyce”: linie włosowe, bez cieni, zaokrąglenia ≤ 2 px */
+:root{--paper:#eceeeb;--surface:#fff;--ink:#12232e;--muted:#546572;--line:#d5dde2;--glebia:#0f2e44;--wodociag:#1d5a85;--ton:#dce9f1;--kamionka:#8b5a36;--zielen:#2e7d5b;
+ --font-display:"Saira","Arial Narrow",system-ui,sans-serif;--font-sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--font-mono:"IBM Plex Mono",Consolas,ui-monospace,monospace;--pad:clamp(20px,5vw,48px)}
+@media (prefers-color-scheme:dark){:root{--paper:#0a141b;--surface:#15242e;--ink:#e8eef1;--muted:#9db0bc;--line:#2a3c48;--wodociag:#6fa8d0;--ton:#1b3546;--kamionka:#c9946a;--zielen:#5fbf92}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased}
+a{color:var(--wodociag)}
+a:focus-visible{outline:2px solid var(--wodociag);outline-offset:3px}
+h1,h2{font-family:var(--font-display);font-weight:600;line-height:1.1;text-wrap:balance}
+.ramka{max-width:1120px;margin:0 auto;padding:0 var(--pad);width:100%}
+.et{font-family:var(--font-mono);font-size:11px;line-height:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.eb{font-family:var(--font-mono);font-size:11px;line-height:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--kamionka);font-weight:500;margin:0}
+
+/* pasek marki — jak baner LinkedIn i modelesieci.pl */
+.pasek{color:#fff;background:linear-gradient(90deg,rgba(15,46,68,.25),rgba(15,46,68,.72) 38%,#0f2e44 60%),#0f2e44 url(../img/siec-tlo.webp) left center/auto 100% no-repeat}
+.pasek .ramka{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:96px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.marka{display:flex;align-items:center;gap:14px}
+.znak{width:46px;height:56px;flex:none;--zw:#6fa8d0;--zk:#c9946a;--znw:#0f2e44;--znk:#8b5a36;--zg:#2e7d5b;--zr:#fff}
+.marka-nazwisko{display:block;font-family:var(--font-display);font-weight:600;font-size:24px;line-height:28px}
+.marka-podpis{display:block;font-weight:600;font-size:10.5px;line-height:16px;letter-spacing:.16em;text-transform:uppercase;color:#6fa8d0}
+.li{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:7px 12px;border:1px solid rgba(255,255,255,.28);border-radius:2px}
+.li svg{width:18px;height:18px}
+.li:hover{background:#0a66c2;border-color:#0a66c2}
+
+main{flex:1}
+.wstep{padding-top:64px;padding-bottom:56px}
+.wstep>div{max-width:760px}
+.wstep h1{font-size:clamp(40px,6.4vw,68px);letter-spacing:-.015em;margin:14px 0 6px}
+.wkrotce{font-family:var(--font-display);font-weight:500;font-size:clamp(22px,3vw,30px);line-height:1.2;color:var(--kamionka);margin:0 0 22px}
+.lead{color:var(--muted);font-size:18px;line-height:29px;margin:0 0 28px;max-width:560px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--wodociag);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:2px}
+.cta svg{width:18px;height:18px}
+.cta:hover{filter:brightness(1.1)}
+.cta-opis{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
+
+/* zasada i tematy */
+.pas{border-top:1px solid var(--line)}
+.dwie{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;padding-top:44px;padding-bottom:56px}
+.zasada{margin:0;padding:22px 26px;background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--kamionka);align-self:start}
+.zasada p{margin:8px 0 0;font-family:var(--font-display);font-weight:500;font-size:22px;line-height:30px}
+.zasada .dop{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--font-sans);font-weight:400;font-size:16px;line-height:25px;color:var(--muted)}
+.sekcja{font-family:var(--font-mono);font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.tematy{list-style:none;margin:0;padding:0}
+.tematy li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:24px}
+.tematy li::before{content:"";width:10px;height:10px;margin-top:7px;border-radius:50%;border:2px solid var(--wodociag)}
+.tematy b{font-family:var(--font-display);font-weight:600;font-size:18px}
+.tematy li.glowny{padding:16px 18px;margin:12px 0 4px;background:var(--ton);border-bottom:0}
+.tematy li.glowny::before{background:var(--wodociag)}
+.tematy li.glowny b{display:block;margin-bottom:2px}
+.narzedzia{margin:16px 0 0}
+
+/* stopka */
+.stopka{background:#0f2e44;color:#fff}
+.stopka .ramka{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
+.stopka p{margin:0}
+.s-nazwisko{font-family:var(--font-display);font-weight:600;font-size:20px;line-height:24px}
+.s-marka{display:flex;gap:16px;align-items:flex-start}
+.s-podpis{font-weight:600;font-size:10.5px;line-height:16px;letter-spacing:.16em;text-transform:uppercase;color:#6fa8d0}
+.s-nazwisko{font-size:22px!important;line-height:28px!important}
+.s-haslo{display:flex;align-items:center;gap:12px;margin-top:8px!important;color:#c9d6df;font-size:14px}
+.kreska{display:inline-block;width:32px;height:4px;background:#5fbf92;flex:none}
+.s-prawa{font-family:var(--font-mono);font-size:12px;color:#8ea3b2;text-align:right;line-height:20px}
+.s-prawa a{color:#c9d6df}
+
+@media (max-width:860px){.wstep,.dwie{grid-template-columns:1fr;gap:32px}.wstep{padding-top:40px}}
+@media (max-width:520px){.pasek .ramka{min-height:80px}.znak{width:38px;height:46px}.marka-nazwisko{font-size:20px;line-height:24px}.marka-podpis{font-size:9.5px;letter-spacing:.14em}.li .tekst{display:none}.s-prawa{text-align:left}}
+
+/* stopka: układ jak logo-poziome-negatyw (znak na wysokość całego bloku tekstu) */
+.s-marka{display:flex;align-items:center;gap:36px}
+.s-marka .znak{width:114px;height:139px}
+.s-marka .s-nazwisko{font-size:36px!important;line-height:40px!important;letter-spacing:-.005em}
+.s-marka .s-podpis{margin-top:6px!important;font-family:var(--font-sans);font-weight:600;font-size:12px;line-height:18px;letter-spacing:.26em;text-transform:uppercase;color:#6fa8d0}
+.s-marka .s-haslo{margin-top:12px!important;gap:14px;font-size:14.5px;line-height:22px;color:#c9d6df}
+.s-marka .kreska{width:32px;height:4px;border-radius:2px}
+@media (max-width:520px){.s-marka{gap:16px}.s-marka .znak{width:72px;height:88px}.s-marka .s-nazwisko{font-size:26px!important;line-height:30px!important}.s-marka .s-podpis{font-size:10px;letter-spacing:.18em}.s-marka .s-haslo{font-size:13px;line-height:19px;gap:10px}.s-marka .kreska{width:28px}}
+/* notka o prywatności (jak na modelesieci.pl) */
+.prywatnosc{padding-top:18px;padding-bottom:28px;font-size:12px;line-height:1.55;color:var(--muted)}
+.prywatnosc summary{cursor:pointer;width:max-content;font-family:var(--font-mono);font-size:11px;letter-spacing:.03em;list-style:none}
+.prywatnosc summary::-webkit-details-marker{display:none}
+.prywatnosc summary::before{content:"+ "}
+.prywatnosc details[open] summary::before{content:"− "}
+.prywatnosc summary:hover,.prywatnosc summary:focus-visible{color:var(--ink)}
+.prywatnosc summary:focus-visible{outline:2px solid var(--wodociag);outline-offset:3px}
+.prywatnosc .txt{margin-top:8px;padding:12px 14px;max-width:760px;background:var(--surface);border:1px solid var(--line)}
+.prywatnosc .txt p{margin:0 0 6px;font-size:12px;line-height:1.55}
+.prywatnosc .txt p:last-child{margin:0}
+
+/* nawigacja w pasku (jak na pełnej stronie bloga) */
+.nawigacja{display:flex;align-items:center;gap:22px}
+.nawigacja>a.nav-link{color:#fff;text-decoration:none;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent}
+.nawigacja>a.nav-link:hover{border-bottom-color:#6fa8d0}
+.nawigacja>a[aria-current]{border-bottom-color:#5fbf92}
+.nawigacja .hamburger{display:none;position:relative}
+.hamburger summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;height:34px;border:1px solid rgba(255,255,255,.28);border-radius:2px;color:#fff}
+.hamburger summary::-webkit-details-marker{display:none}
+.hamburger summary:focus-visible{outline:2px solid #6fa8d0;outline-offset:3px}
+.hamburger svg{width:18px;height:18px}
+.hamburger .ikona-x{display:none}
+.hamburger[open] .ikona-x{display:block}
+.hamburger[open] .ikona-menu{display:none}
+.hamburger .menu-lista{position:absolute;right:0;top:calc(100% + 10px);z-index:10;min-width:180px;background:#0f2e44;border:1px solid rgba(255,255,255,.18);border-radius:2px;padding:6px 0}
+.hamburger .menu-lista a{display:block;padding:10px 16px;color:#fff;text-decoration:none;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hamburger .menu-lista a:hover,.hamburger .menu-lista a[aria-current]{background:rgba(111,168,208,.16)}
+.hamburger .menu-lista a[aria-current]{box-shadow:inset 3px 0 0 #5fbf92}
+@media (max-width:760px){.nawigacja{gap:10px}.nawigacja>a.nav-link{display:none}.nawigacja .hamburger{display:block}.li .tekst{display:none}}
+@media (max-width:400px){.pasek .ramka{gap:10px}.marka{gap:10px}.marka-podpis{letter-spacing:.08em}.nawigacja{gap:8px}}
+
+/* o autorze — skrót na stronie głównej */
+.autor{padding-top:44px;padding-bottom:48px}
+.autor .sekcja{margin-bottom:18px}
+.autor p{margin:0 0 14px;font-size:16px;line-height:26px}
+.autor .wiecej{font-weight:600;text-decoration:none}
+.autor .wiecej:hover{text-decoration:underline}
+
+/* podstrona O mnie */
+a.marka{color:inherit;text-decoration:none}
+.strona{max-width:calc(720px + 2*var(--pad));margin:0 auto;padding:56px var(--pad) 64px}
+.strona h1{font-size:clamp(36px,5vw,52px);letter-spacing:-.01em;margin:12px 0 22px}
+.strona h2{font-size:27px;line-height:33px;margin:44px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
+.strona p{margin:0 0 16px;font-size:17px;line-height:28px}
+.strona .lead{font-size:19px;line-height:30px;color:var(--ink);max-width:none}
+.strona blockquote{margin:6px 0 20px;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--kamionka);font-family:var(--font-display);font-weight:500;font-size:22px;line-height:30px}
+.strona .narzedzia-lista{font-family:var(--font-mono);font-size:14px;line-height:24px;color:var(--muted)}
+.strona .powrot{display:inline-block;margin-top:28px;font-weight:600;text-decoration:none}
+/* o autorze — skrót na stronie głównej */
+.autor{padding-top:44px;padding-bottom:48px}
+.autor .sekcja{margin-bottom:18px}
+.autor p{margin:0 0 14px;font-size:16px;line-height:26px}
+.autor .wiecej{font-weight:600;text-decoration:none}
+.autor .wiecej:hover{text-decoration:underline}
+/* 5. Listy artykułów */
+.dwie-kolumny{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:56px;padding-top:40px;padding-bottom:64px}
+.sekcja{font-size:13px;font-family:var(--font-mono);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.karta{padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.karta-meta{margin:0}
+.karta-meta a{color:var(--kamionka);text-decoration:none}
+.karta-tytul{font-size:23px;line-height:29px;margin:6px 0 8px}
+.karta-tytul a{color:var(--ink);text-decoration:none}
+.karta-tytul a:hover{color:var(--wodociag)}
+.karta-opis{margin:0;color:var(--muted);font-size:15px;line-height:24px}
+.pusto{color:var(--muted);padding:20px 0}
+.dalej{font-weight:600;text-decoration:none}
+
+.ramka-info{background:var(--ton);padding:16px 18px;font-size:14px;line-height:22px}
+.ramka-info p{margin:0}
+
+/* 6. Artykuł */
+.wpis{max-width:calc(var(--tekst) + 2*var(--pad));margin:0 auto;padding:48px var(--pad) 64px}
+.wpis-naglowek h1{font-size:clamp(30px,4.6vw,44px);letter-spacing:-.01em;margin:12px 0 14px}
+.wpis-meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.w-skrocie{background:var(--ton);padding:18px 22px 20px;margin:0 0 36px}
+.w-skrocie .et{color:var(--wodociag)}
+.w-skrocie p{margin:6px 0 0;font-size:17px;line-height:27px}
+
+/* treść: linia przewodu na lewym marginesie, węzeł i numer przy każdym H2 (siatka dokumentu A4) */
+.wpis-tresc{counter-reset:sekcja;font-size:17px;line-height:28px}
+.wpis-tresc>*{margin-top:0;margin-bottom:20px}
+.wpis-tresc h2{counter-increment:sekcja;position:relative;font-size:27px;line-height:33px;margin:48px 0 16px;padding-left:0}
+.wpis-tresc h2::before{content:counter(sekcja,decimal-leading-zero);display:block;font-family:var(--font-mono);font-weight:500;font-size:11px;line-height:18px;letter-spacing:.08em;color:var(--kamionka);margin-bottom:6px;padding-left:22px;background:radial-gradient(circle at 6px 9px,var(--paper) 3px,var(--kamionka) 3.5px,var(--kamionka) 6px,transparent 6.5px) no-repeat}
+.wpis-tresc h3{font-size:20px;line-height:26px;margin:32px 0 10px}
+.wpis-tresc ul,.wpis-tresc ol{padding-left:22px}
+.wpis-tresc li{margin-bottom:6px}
+.wpis-tresc li::marker{color:var(--kamionka)}
+.wpis-tresc strong{font-weight:600}
+.wpis-tresc hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.wpis-tresc blockquote{margin:28px 0;padding:4px 0 4px 20px;border-left:2px solid var(--kamionka);font-family:var(--font-display);font-weight:500;font-size:21px;line-height:30px}
+.wpis-tresc blockquote p{margin:0}
+
+/* ramki w treści: {: .ramka-info} = Toń (informacja), {: .uwaga} = Piasek (uwagi, typowe błędy) */
+.wpis-tresc .ramka-info{font-size:16px;line-height:26px;padding:16px 20px}
+.wpis-tresc .uwaga{background:var(--piasek);padding:16px 20px;font-size:16px;line-height:26px}
+.wpis-tresc .uwaga>:last-child,.wpis-tresc .ramka-info>:last-child{margin-bottom:0}
+
+/* tabele — linie włosowe, nagłówek w etykietach, liczby do prawej w Plex Mono */
+.wpis-tresc table{width:100%;border-collapse:collapse;font-size:14px;line-height:21px;display:block;overflow-x:auto}
+.wpis-tresc thead th{font-family:var(--font-mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1.5px solid var(--ink);padding:8px 12px 8px 0}
+.wpis-tresc td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;vertical-align:top}
+.wpis-tresc td[style*="right"],.wpis-tresc th[style*="right"]{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.wpis-tresc tr.suma td,.wpis-tresc .suma td{background:var(--ton);font-weight:600}
+
+/* kod */
+.wpis-tresc code{font-family:var(--font-mono);font-size:.86em;background:var(--surface);border:1px solid var(--line);padding:1px 5px;border-radius:2px}
+.wpis-tresc pre{margin:0;padding:16px 18px;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--wodociag);font-size:14px;line-height:22px}
+.wpis-tresc pre code{background:none;border:0;padding:0;font-size:inherit}
+.wpis-tresc div.highlighter-rouge{margin-bottom:20px;position:relative}
+.wpis-tresc div.highlighter-rouge[class*="language-"]::before{position:absolute;right:10px;top:6px;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wpis-tresc .language-python::before{content:"python"}.wpis-tresc .language-sql::before{content:"sql"}.wpis-tresc .language-bash::before{content:"bash"}.wpis-tresc .language-ini::before{content:"inp"}
+.highlight .c,.highlight .c1,.highlight .cm,.highlight .cs{color:var(--muted);font-style:italic}
+.highlight .k,.highlight .kd,.highlight .kn,.highlight .kc,.highlight .ow,.highlight .nb{color:var(--wodociag)}
+.highlight .s,.highlight .s1,.highlight .s2,.highlight .sd,.highlight .si{color:var(--kamionka)}
+.highlight .m,.highlight .mi,.highlight .mf{color:var(--zgodne)}
+.highlight .nf,.highlight .nc{font-weight:500}
+
+/* ryciny: ![opis](plik){: .rycina} + podpis kursywą pod spodem lub <figure> */
+.wpis-tresc figure{margin:28px 0}
+.wpis-tresc figure img,.wpis-tresc img{display:block;background:var(--surface);border:1px solid var(--line)}
+.wpis-tresc figcaption,.wpis-tresc img+em{display:block;margin-top:8px;font-family:var(--font-mono);font-style:normal;font-size:12px;line-height:18px;color:var(--muted)}
+.wpis-tresc .wzor{overflow-x:auto;overflow-y:hidden;padding:6px 0}
+
+/* stopka artykułu */
+.wpis-stopka{margin-top:48px}
+.tagi{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 28px;padding:0}
+.tagi li{font-family:var(--font-mono);font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:2px;color:var(--muted)}
+.autor-box{display:flex;gap:18px;padding:22px;background:var(--surface);border:1px solid var(--line)}
+.autor-box .marka-znak{--zw:var(--wodociag);--zk:var(--kamionka);--znw:var(--glebia);--znk:var(--kamionka);--zg:var(--zielen);--zr:var(--surface);width:52px;height:64px}
+.autor-box p{margin:0 0 8px;font-size:15px;line-height:23px;color:var(--muted)}
+.autor-box .autor-nazwisko{font-family:var(--font-display);font-weight:600;font-size:20px;line-height:24px;color:var(--ink);margin:0}
+.autor-box .autor-podpis{color:var(--kamionka);margin-bottom:10px}
+.autor-linki{display:flex;flex-wrap:wrap;gap:6px 18px}
+.autor-linki a{font-weight:600;font-size:14px;text-decoration:none}
+.sasiednie{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.sasiednie a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:var(--font-display);font-weight:600;font-size:16px;line-height:21px}
+.sasiednie a:hover{border-color:var(--wodociag)}
+.sasiednie .nastepny{text-align:right;grid-column:2}
+
+.strona-artykulow{padding-bottom:64px}
+.wiecej{position:relative;margin:28px 0 0;padding:20px 22px 20px 64px;background:var(--surface);border:1px solid var(--line)}
+.wiecej p{margin:0;font-size:15px;line-height:23px}
+.wiecej p b{font-family:var(--font-display);font-weight:600;font-size:19px}
+.wiecej-linki{margin-top:6px!important;font-size:14px!important}
+.wiecej-linki a{font-weight:600;text-decoration:none}
+.wiecej-wezly{position:absolute;left:22px;top:22px;bottom:22px;width:12px}
+.wiecej-wezly::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--kamionka)}
+.wiecej-wezly i{position:absolute;left:0;width:12px;height:12px;border-radius:50%;border:2px solid var(--kamionka);background:var(--surface)}
+.wiecej-wezly i:nth-child(1){top:0;background:var(--kamionka)}.wiecej-wezly i:nth-child(2){top:calc(50% - 6px)}.wiecej-wezly i:nth-child(3){bottom:0;border-style:dashed}
+
+.autor-box.maly{flex-direction:column;gap:12px;padding:18px 20px;margin-top:16px}
+.autor-box.maly .marka-znak{width:42px;height:52px}
+.dalej-wrap{margin:16px 0 0}
+
+
+:root{--piasek:#efe4d8;--tekst:720px;--szer:1120px;--uwaga:#9a6512;--zgodne:#2e7d5b}
+@media (prefers-color-scheme:dark){:root{--piasek:#3a2a1f}}
+img{max-width:100%;height:auto}
+.eb a{color:inherit;text-decoration:none}
+a.marka{color:inherit;text-decoration:none}
+.wpis-tresc .uwaga ul{margin:0;padding-left:22px}
+.strona-artykulow .powrot,.wpis-stopka .powrot{display:inline-block;margin-top:28px;font-weight:600;text-decoration:none}
+.najnowszy{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:56px;padding-top:40px;padding-bottom:56px}
+.najnowszy .karta-tytul{font-size:27px;line-height:33px}
+@media (max-width:860px){.najnowszy{grid-template-columns:1fr;gap:32px}}
+@media (max-width:600px){.wpis{padding-top:32px}.wpis-tresc{font-size:16px;line-height:27px}.wpis-tresc h2{font-size:23px;line-height:29px}.autor-box{flex-direction:column}}

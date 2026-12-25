@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl">
+<head>
+{%- comment -%} Tytuł i opisy. Strona główna ma wersję „już wkrótce”, dopóki nie ma żadnego artykułu. {%- endcomment -%}
+{%- if page.url == '/' -%}
+  {%- if site.posts.size == 0 -%}
+    {%- assign tytul = "Praktyka sieci · już wkrótce · Mikołaj Jaczyński" -%}
+    {%- assign og_tytul = "Praktyka sieci · już wkrótce" -%}
+    {%- assign opis = "Praktyka sieci: blog Mikołaja Jaczyńskiego o modelach, GIS i danych pomiarowych w sieciach wodociągowych i kanalizacyjnych. Pierwszy artykuł 5 stycznia 2027." -%}
+    {%- assign og_opis = "Blog o modelach, GIS i danych w sieciach wod-kan. Pierwszy artykuł 5 stycznia 2027." -%}
+  {%- else -%}
+    {%- assign tytul = "Praktyka sieci · Mikołaj Jaczyński" -%}
+    {%- assign og_tytul = "Praktyka sieci" -%}
+    {%- assign opis = "Praktyka sieci: blog Mikołaja Jaczyńskiego o modelach, GIS i danych pomiarowych w sieciach wodociągowych i kanalizacyjnych." -%}
+    {%- assign og_opis = "Blog o modelach, GIS i danych w sieciach wod-kan." -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign tytul = page.title | append: " · Praktyka sieci · Mikołaj Jaczyński" -%}
+  {%- assign og_tytul = page.title | append: " · Praktyka sieci" -%}
+  {%- if page.layout == 'post' -%}{%- assign og_tytul = page.title -%}{%- endif -%}
+  {%- assign opis = page.description | default: page.summary | strip_newlines | truncate: 200, "…" -%}
+  {%- assign og_opis = page.og_description | default: opis -%}
+{%- endif %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2e44">
+<title>{{ tytul | escape }}</title>
+<meta name="description" content="{{ opis | escape }}">
+<meta name="author" content="Mikołaj Jaczyński">
+{%- if page.url == '/artykuly/' and site.posts.size == 0 %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Praktyka sieci">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="{{ og_tytul | escape }}">
+<meta property="og:description" content="{{ og_opis | escape }}">
+<meta property="og:image" content="{{ site.url }}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mikołaj Jaczyński — Sieci wod-kan w praktyce">
+{%- if page.layout == 'post' %}
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+{%- if page.math %}
+<link rel="stylesheet" href="/assets/katex/katex.css">
+<script defer src="/assets/katex/katex.js"></script>
+<script defer src="/assets/js/wzory.js"></script>
+{%- endif %}
+</head>
+<body>
+{% include ikony.html %}
+
+{% include pasek.html %}
+
+<main>
+{{ content }}
+{% include prywatnosc.html %}
+</main>
+
+{% include stopka.html %}
+
+</body>
+</html>

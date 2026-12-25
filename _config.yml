@@ -1,0 +1,24 @@
+# Blog praktykasieci.pl. Stronę buduje GitHub Pages (Jekyll) po każdym pushu do gałęzi main.
+# Jak dodać artykuł: PUBLIKACJA.md
+title: Praktyka sieci
+url: "https://praktykasieci.pl"
+lang: pl
+timezone: Europe/Warsaw
+linkedin: https://www.linkedin.com/in/mikolajjaczynski
+
+permalink: /:year/:month/:title/
+# Wypchnięty artykuł jest widoczny od razu, także gdy godzina w polu date jeszcze nie minęła.
+future: true
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - README.md
+  - PUBLIKACJA.md
+  - _szablony

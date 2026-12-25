@@ -1,11 +1,27 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign nowy = site.posts.first %}
   <url>
-    <loc>https://praktykasieci.pl/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>{{ site.url }}/</loc>
+    <lastmod>{{ nowy.date | default: "2026-12-05" | date: "%Y-%m-%d" }}</lastmod>
   </url>
   <url>
-    <loc>https://praktykasieci.pl/o-mnie/</loc>
+    <loc>{{ site.url }}/o-mnie/</loc>
     <lastmod>2026-11-18</lastmod>
   </url>
+{%- if nowy %}
+  <url>
+    <loc>{{ site.url }}/artykuly/</loc>
+    <lastmod>{{ nowy.date | date: "%Y-%m-%d" }}</lastmod>
+  </url>
+{%- endif %}
+{%- for w in site.posts %}
+  <url>
+    <loc>{{ site.url }}{{ w.url }}</loc>
+    <lastmod>{{ w.aktualizacja | default: w.date | date: "%Y-%m-%d" }}</lastmod>
+  </url>
+{%- endfor %}
 </urlset>

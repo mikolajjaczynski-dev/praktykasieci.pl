@@ -1,0 +1,4 @@
+{%- comment -%} Linki menu. „Artykuły” pojawiają się same po opublikowaniu pierwszego artykułu. {%- endcomment -%}
+{%- if page.url != '/' %}<a{{ include.klasa }} href="/">Strona główna</a>{% endif -%}
+{%- if site.posts.size > 0 %}<a{{ include.klasa }} href="/artykuly/"{% if page.url == '/artykuly/' or page.layout == 'post' %} aria-current="page"{% endif %}>Artykuły</a>{% endif -%}
+<a{{ include.klasa }} href="/o-mnie/"{% if page.url == '/o-mnie/' %} aria-current="page"{% endif %}>O mnie</a>

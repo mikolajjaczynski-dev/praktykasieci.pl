@@ -1,3 +1,7 @@
+---
+layout: null
+permalink: /404.html
+---
 <!doctype html>
 <html lang="pl">
 <head>
@@ -29,7 +33,7 @@ a:focus-visible{outline:2px solid var(--wodociag);outline-offset:3px}
   <p class="eb">Błąd 404</p>
   <h1>Nie ma takiej strony</h1>
   <p>Adres jest nieaktualny albo zawiera literówkę.</p>
-  <nav><a href="/">Strona główna</a><a href="/o-mnie/">O mnie</a></nav>
+  <nav><a href="/">Strona główna</a>{% if site.posts.size > 0 %}<a href="/artykuly/">Artykuły</a>{% endif %}<a href="/o-mnie/">O mnie</a></nav>
 </main>
 </body>
 </html>

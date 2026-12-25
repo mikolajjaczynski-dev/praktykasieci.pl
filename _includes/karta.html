@@ -1,0 +1,9 @@
+{%- assign w = include.wpis -%}
+{%- assign minuty = w.content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
+<article class="karta">
+  <p class="et karta-meta"><time datetime="{{ w.date | date: '%Y-%m-%d' }}">{% include data.html d=w.date %}</time> · {{ minuty }} min</p>
+  <h3 class="karta-tytul"><a href="{{ w.url }}">{{ w.title | escape }}</a></h3>
+  {%- if w.summary %}
+  <p class="karta-opis">{{ w.summary | escape }}</p>
+  {%- endif %}
+</article>

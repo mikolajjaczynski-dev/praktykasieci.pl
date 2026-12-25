@@ -1,0 +1,13 @@
+<header class="pasek">
+  <div class="ramka">
+    <a class="marka" href="/" aria-label="Praktyka sieci — strona główna">
+      <svg class="znak" aria-hidden="true"><use href="#syg"/></svg>
+      <div><span class="marka-nazwisko">Mikołaj Jaczyński</span><span class="marka-podpis">Sieci wod-kan w&nbsp;praktyce</span></div>
+    </a>
+    <nav class="nawigacja" aria-label="Główna">
+      {% capture kl %} class="nav-link"{% endcapture %}{% include menu.html klasa=kl %}
+      <details class="hamburger"><summary aria-label="Menu"><svg class="ikona-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="ikona-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><div class="menu-lista">{% include menu.html %}</div></details>
+      <a class="li" href="{{ site.linkedin }}" target="_blank" rel="noopener" aria-label="Profil LinkedIn"><svg aria-hidden="true"><use href="#ikona-li"/></svg><span class="tekst">LinkedIn</span></a>
+    </nav>
+  </div>
+</header>

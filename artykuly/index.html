@@ -1,0 +1,28 @@
+---
+layout: default
+title: Artykuły
+description: "Wszystkie artykuły bloga Praktyka sieci: modele, GIS i dane pomiarowe w sieciach wodociągowych i kanalizacyjnych."
+---
+<section class="ramka wstep"><div><p class="eb">praktykasieci.pl · blog Mikołaja Jaczyńskiego</p><h1>Wszystkie artykuły</h1></div></section>
+<section class="ramka strona-artykulow">
+{%- assign rok = "" %}
+{%- for w in site.posts %}
+{%- assign r = w.date | date: "%Y" %}
+{%- if r != rok %}
+{%- unless forloop.first %}
+</div>
+{%- endunless %}
+<h2 class="sekcja">{{ r }}</h2>
+<div class="lista">
+{%- assign rok = r %}
+{%- endif %}
+{% include karta.html wpis=w %}
+{%- if forloop.last %}
+</div>
+{%- endif %}
+{%- else %}
+<p>Pierwszy artykuł ukaże się 5 stycznia 2027.</p>
+{%- endfor %}
+{% include kolejne.html %}
+<a class="powrot" href="/">← Strona główna</a>
+</section>
